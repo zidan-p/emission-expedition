@@ -1,0 +1,37 @@
+{
+  "compilerOptions": {
+    "strict": true,
+    "strictPropertyInitialization": false,
+    "module": "commonjs",
+    "lib": ["ESNext"],
+    "declaration": true,
+    "removeComments": true,
+    "emitDecoratorMetadata": true,
+    "experimentalDecorators": true,
+    "allowSyntheticDefaultImports": true,
+    "target": "ES2021",
+    "sourceMap": true,
+    "outDir": "./dist",
+    "baseUrl": "./src",
+    // "rootDir": "./",
+    "incremental": true,
+    "resolveJsonModule": true,
+    "skipLibCheck": true,
+    "strictNullChecks": true,
+    "noImplicitAny": false,
+    "strictBindCallApply": false,
+    "forceConsistentCasingInFileNames": true,
+    "noFallthroughCasesInSwitch": true,
+    "esModuleInterop": true,
+    "paths": {
+      "~/modules/*": ["modules/*"],
+      "~/services/*": ["services/*"],
+      "~/template/*": ["template/*"],
+      "~/infra/*": ["infra/*"], 
+      "~/shared/*": ["shared/*"],
+      "~/core/*": ["core/*"]
+    }
+  },
+  "include": ["src"],
+  "exclude": ["node_modules", "**/resource", "dist"]
+}

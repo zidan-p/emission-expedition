@@ -1,0 +1,7 @@
+/node_modules
+/storage
+/zip
+/.yarn
+/logs
+/temp
+node_modules.zip

@@ -1,0 +1,40 @@
+{
+  "name": "solar-intens",
+  "version": "4.0.0",
+  "description": "solar intens",
+  "main": "index.js",
+  "author": "digipedia developer",
+  "license": "UNLICENSED",
+  "private": true,
+  "packageManager": "yarn@4.7.0",
+  "engines": {
+    "node": ">=18.20.4"
+  },
+  "workspaces": {
+    "packages": [
+      "apps/server",
+      "apps/view"
+    ]
+  },
+  "scripts": {
+    "start": "NODE_ENV=production node ./apps/server/dist/index.js",
+    "server:dev": "yarn workspace @solar-intens/server dev:inspect",
+    "server:dev:docker": "yarn workspace @solar-intens/server dev:docker",
+    "server:dev:test": "yarn workspace @solar-intens/server dev:test",
+    "server:build": "yarn workspace @solar-intens/server build",
+    "server:build:check": "yarn workspace @solar-intens/server build:check",
+    "server:zip": "yarn workspace @solar-intens/server zip",
+    "server:start": "yarn workspace @solar-intens/server start",
+    "server:deploy": "yarn workspace @solar-intens/server deploy:vps",
+    "server:migrate:make": "yarn workspace @solar-intens/server migrate:make",
+    "server:migrate:latest": "yarn workspace @solar-intens/server migrate:latest",
+    "server:migrate:down": "yarn workspace @solar-intens/server migrate:down",
+    "view:dev": "yarn workspace @solar-intens/view dev",
+    "view:build": "yarn workspace @solar-intens/view build:prod",
+    "view:zip": "yarn workspace @solar-intens/view zip",
+    "view:deploy": "yarn workspace @solar-intens/view deploy:vps"
+  },
+  "devDependencies": {
+    "@types/add": "^2"
+  }
+}

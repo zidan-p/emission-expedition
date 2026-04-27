@@ -1,0 +1,43 @@
+{
+  "$schema": "https://swc.rs/schema.json",
+  "minify": false,
+  "sourceMaps": true,
+  "jsc": {
+    "target": "es2023",
+    "baseUrl": "src",
+    "preserveAllComments": true,
+    
+    "parser": {
+      "syntax": "typescript",
+      "decorators": true,
+      "dynamicImport": true
+    },
+
+    "transform": {
+      "decoratorMetadata": true
+    },
+
+    "experimental": {
+      "cacheRoot": "node_modules/.cache/swc"
+    },
+    
+    "paths": {
+      "~/modules/*": ["modules/*"],
+      "~/services/*": ["services/*"],
+      "~/template/*": ["template/*"],
+      "~/infra/*": ["infra/*"], 
+      "~/shared/*": ["shared/*"],
+      "~/core/*": ["core/*"]
+    }
+  },
+  "module": {
+    "type": "commonjs",
+    "strict": false,
+    "strictMode": true,
+    "lazy": false,
+    "noInterop": false,
+    "ignoreDynamic": true,
+    "preserveImportMeta": false
+  }
+}
+

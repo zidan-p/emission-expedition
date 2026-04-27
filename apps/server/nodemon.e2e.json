@@ -1,0 +1,8 @@
+{
+  "watch": ["src"],
+  "ext": "ts,json",
+  "ignore": ["src/**/*.spec.ts"],
+  "exec": "swc src -d dist --strip-leading-paths --copy-files && cross-env NODE_OPTIONS='--inspect=9230' node dist/index.e2e.js"      
+}
+
+

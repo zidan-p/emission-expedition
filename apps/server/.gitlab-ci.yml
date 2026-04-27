@@ -1,0 +1,133 @@
+stages:
+  - lint
+  - build
+  - deploy
+
+workflow: 
+  rules:
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+      when: always
+    - if: $CI_COMMIT_BRANCH != $CI_DEFAULT_BRANCH
+      when: never
+
+variables: 
+  BUILD_FILE_NAME: hello.txt
+
+linting: 
+  image: node:20-alpine
+  stage: lint
+  before_script:
+    - corepack enable
+    - yarn install
+  script : 
+  - echo "only linting"
+  - yarn lint
+
+build: 
+  image: node:alpine
+  stage: build
+  artifacts: 
+    paths: 
+      - zip/
+  before_script:
+    - 'which ssh-agent || ( apk update && apk add --no-cache zip )'
+    - corepack enable
+    - yarn install
+  script : 
+    - yarn build
+    - '[ ! -d "zip"] && mkdir zip'
+    - zip -r zip/build.zip dist
+    # - node script/build-zip.js dist
+
+# https://superuser.com/questions/970428/how-to-make-non-interactive-ssh-environment-same-as-iteractive-ssh-environment
+# https://askubuntu.com/questions/1044692/usr-bin-env-node-no-such-file-or-directory-even-though-it-is-in-path
+deploy staging: 
+  stage: deploy
+  image: node:20-alpine
+  when: manual
+  needs:
+  - job: build
+    artifacts: true
+  variables:
+    APP_NAME: "admin-fixransomware-staging"
+  environment:
+    name: staging
+    url: https://admin-staging.fixransomware.com
+  before_script:
+    - 'which ssh-agent || ( apk update && apk add --no-cache openssh )'
+    - mkdir -p ~/.ssh
+    - echo "$SSH_PRIVATE_KEY" | tr -d '\r' > ~/.ssh/id_rsa
+    - chmod 700 ~/.ssh/id_rsa
+    - eval "$(ssh-agent -s)"
+    - ssh-add ~/.ssh/id_rsa
+  script: 
+    # https://forum.gitlab.com/t/better-way-for-multiline-ssh-command/23420
+    - ssh -o StrictHostKeyChecking=no ${SSH_USER}@${SSH_STAGING} << EOT
+    - source ~/.nvm/nvm.sh # load nvm
+    - cd ~/apps/$APP_NAME
+    - git pull ${CI_REPOSITORY_URL}
+    - git status
+
+    # download artifact
+    - 'curl --location --output artifact/$(date +"%Y-%m-%d").zip --header "PRIVATE-TOKEN: $ACCESS_TOKEN"  "https://gitlab.com/api/v4/projects/$CI_PROJECT_ID/jobs/artifacts/master/raw/zip/build.zip?job=build"'
+
+    - /home/zidan-p/.nvm/versions/node/v18.19.1/bin/yarn install
+    # - /home/zidan-p/.nvm/versions/node/v18.19.1/bin/yarn build
+
+    # remove current directory
+    - '[ -d "dist" ] && rm -r dist'
+
+    # unzip the artifact
+    - /usr/bin/unzip artifact/$(date +"%Y-%m-%d").zip
+
+    # directly in directory because it's non interactive shell
+    - /home/zidan-p/.nvm/versions/node/v18.19.1/bin/pm2 restart ecosystem-stg.config.js
+
+# create date
+# $(date +"%Y-%m-%d")
+
+# get first filename
+# $(ls -a | sort | head -n 2)
+
+
+.deploy production:
+  stage: deploy
+  image: node:20-alpine
+  when: manual
+  needs:
+  - job: build
+    artifacts: true
+  variables:
+    APP_NAME: "admin-fixransomware-staging"
+  environment:
+    name: staging
+    url: https://admin-staging.fixransomware.com
+  before_script:
+    - 'which ssh-agent || ( apk update && apk add --no-cache openssh )'
+    - mkdir -p ~/.ssh
+    - echo "$SSH_PRIVATE_KEY" | tr -d '\r' > ~/.ssh/id_rsa
+    - chmod 700 ~/.ssh/id_rsa
+    - eval "$(ssh-agent -s)"
+    - ssh-add ~/.ssh/id_rsa
+  script: 
+    # https://forum.gitlab.com/t/better-way-for-multiline-ssh-command/23420
+    - ssh -o StrictHostKeyChecking=no ${SSH_USER}@${SSH_STAGING} << EOT
+    - source ~/.nvm/nvm.sh # load nvm
+    - cd ~/apps/$APP_NAME
+    - git pull ${CI_REPOSITORY_URL}
+    - git status
+
+    # download artifact
+    - 'curl --location --output artifact/$(date +"%Y-%m-%d").zip --header "PRIVATE-TOKEN: ddd"  "https://gitlab.com/api/v4/projects/$CI_PROJECT_ID/jobs/artifacts/master/download?job=build"'
+
+    # remove current directory
+    - '[ -d "dist" ] && rm -r dist'
+
+    # extract artifact
+    - unzip artifact/$(date +"%Y-%m-%d").zip
+
+    # install and restart
+    # directly in directory because it's non interactive shell
+    - /home/zidan-p/.nvm/versions/node/v18.19.1/bin/yarn workspaces focus --all --production
+    - /home/zidan-p/.nvm/versions/node/v18.19.1/bin/pm2 restart ecosystem-stg.config.js
+ 
