@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { MapContainer, TileLayer, Marker, Popup } from 'react-leaflet';
 // Wajib mengimpor CSS Leaflet agar peta tidak berantakan
 import 'leaflet/dist/leaflet.css';
@@ -8,6 +8,8 @@ import L from 'leaflet';
 import icon from 'leaflet/dist/images/marker-icon.png';
 import iconShadow from 'leaflet/dist/images/marker-shadow.png';
 import HeatmapLayer from './heatmap-layer';
+import { FloodSensor } from '@/entities/flood-sensor';
+import { useGetAllFloodSensor } from '@/feature/get-all-flood-sensor/use-get-all-flood-sensor';
 
 let DefaultIcon = L.icon({
     iconUrl: icon as string,
@@ -22,20 +24,15 @@ const MapComponent = () => {
   // Koordinat awal (Contoh: Alun-alun Malang)
   const mapCenter = [-7.983908, 112.621391] as [number, number];
   
-  // // Data simulasi titik sensor banjir
-  // const floodSensors = [
-  //   { id: 1, pos: [-7.9810, 112.6250], status: "Aman", waterLevel: "10 cm" },
-  //   { id: 2, pos: [-7.9850, 112.6180], status: "Waspada", waterLevel: "45 cm" },
-  // ];
+  const { data: floodSensors, loading, error, fetchData } = useGetAllFloodSensor();
 
-  const floodHeatData = [
-    [-7.9810, 112.6250, 0.2], // Area utara, genangan ringan
-    [-7.9815, 112.6255, 0.4],
-    [-7.9850, 112.6180, 0.9], // Area barat, banjir parah (intensitas tinggi)
-    [-7.9855, 112.6185, 1.0],
-    [-7.9845, 112.6175, 0.8],
-    [-7.9880, 112.6220, 0.5]  // Area selatan, banjir sedang
-  ] as [number, number, number][];
+
+
+  const floodHeatData = floodSensors.map(sensor => [
+    sensor.location[0], // latitude
+    sensor.location[1], // longitude
+    sensor.waterLevel / 2 // Normalisasi water level untuk heatmap (misal: max 2 meter)
+  ] as [number, number, number]);
 
   return (
     <MapContainer center={mapCenter} zoom={14} style={{ height: "100vh", width: "100%" }}>
@@ -54,29 +51,6 @@ const MapComponent = () => {
     </MapContainer>
   )
 
-  return (
-    // MapContainer wajib memiliki style height agar peta bisa dirender
-    <MapContainer center={mapCenter} zoom={14} style={{ height: "100vh", width: "100%" }}>
-      
-      {/* TileLayer adalah penyedia gambar peta dasar (Base Map). Kita gunakan OpenStreetMap yang gratis */}
-      <TileLayer
-        attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
-        url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
-      />
-
-      {/* Melakukan mapping data array menjadi Marker di atas peta */}
-      {floodSensors.map((sensor) => (
-        <Marker key={sensor.id} position={sensor.pos as [number, number]}>
-          <Popup>
-            <strong>Sensor #{sensor.id}</strong><br/>
-            Status: {sensor.status}<br/>
-            Tinggi Air: {sensor.waterLevel}
-          </Popup>
-        </Marker>
-      ))}
-
-    </MapContainer>
-  );
 };
 
 export default MapComponent;

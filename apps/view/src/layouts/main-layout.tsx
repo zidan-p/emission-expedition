@@ -33,7 +33,7 @@ export function MainLayout(props: MainLayoutProps){
             // "bg-secondary-base grow overflow-y-auto rounded-t-md",
             " h-full w-full  rounded  bg-secondary shadow-[rgba(0,0,0,0.1)_-10px_0px_5px_0px] ",
           )}>
-            <nav>{props.navbarSlot}</nav>
+            {/* <nav>{props.navbarSlot}</nav> */}
             <main className={cn("pt-14 md:pt-0 min-h-full")}>
               {props.contentSlot}
             </main>

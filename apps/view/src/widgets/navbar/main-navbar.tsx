@@ -17,6 +17,7 @@ export function MainNavbar(){
       " md:static fixed z-10 left-0 right-0 h-12",
       "bg-secondary-light items-center"
       )}>
+        Flood Mapper V1
     </div>
   )
 }
