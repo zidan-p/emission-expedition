@@ -21,8 +21,8 @@ export interface RemoveFloodSensorUseCaseDTO {
 
 
 export async function  removeFloodSensorUseCase(dto: RemoveFloodSensorUseCaseDTO): Promise<any> {
-  const result = await db("flood_sensor").where("id", dto.floodSensorId).first();
+  const result = await db("flood_sensors").where("id", dto.floodSensorId).first();
   if (!result) throw new NotFoundAppException("flood sensor not found with id " + dto.floodSensorId);
 
-  await db("flood_sensor").where("id", dto.floodSensorId).delete();
+  await db("flood_sensors").where("id", dto.floodSensorId).delete();
 }

@@ -26,7 +26,7 @@ export async function  updateFloodSensorUseCase(dto: UpdateFloodSensorUseCaseDTO
   );
 
 
-  const floodSensor = await db("flood_sensor").where("id", dto.floodSensorId).first();
+  const floodSensor = await db("flood_sensors").where("id", dto.floodSensorId).first();
   if (!floodSensor) throw new NotFoundAppException(
     "flood sensor not found with id " + dto.floodSensorId
   );
@@ -38,7 +38,7 @@ export async function  updateFloodSensorUseCase(dto: UpdateFloodSensorUseCaseDTO
   if (dto.waterLevel !== undefined) updateData.waterLevel = dto.waterLevel;
   if (dto.batteryLevel !== undefined) updateData.batteryLevel = dto.batteryLevel;
 
-  const [updatedFloodSensor] = await db("flood_sensor")
+  const [updatedFloodSensor] = await db("flood_sensors")
     .where("id", dto.floodSensorId)
     .update(updateData)
     .returning("*");

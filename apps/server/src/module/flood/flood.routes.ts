@@ -1,4 +1,4 @@
-import { FloodApp } from ".";
+
 import express, {Express, Request, Response} from "express";
 import { getAllFloodSensorsUseCase } from "./get-all-flood-sensors.use-case";
 import { getFloodSensorPointRealtimeByClientRadiusUseCase } from "./get-flood-sensor-point-realtime-by-client-radius.use-case";
@@ -9,14 +9,12 @@ import { addFloodSensorUseCase } from "./add-flood-sensor.use-case";
 export const floodExpressApp: Express = express();
 
 
-const floodApp = new FloodApp();
-
-
 
 
 floodExpressApp.get("/flood-sensors", async (req: Request, res: Response) => {
   try {
-    const result = getAllFloodSensorsUseCase();
+    const result = await getAllFloodSensorsUseCase();
+    console.log(result);
     res.json(result);
   } catch (error) {
     console.error("Error fetching flood sensors:", error);
@@ -72,9 +70,10 @@ floodExpressApp.put("/flood-sensor/:floodSensorId", async (req: Request, res: Re
 });
 
 
-floodExpressApp.post("/flood-sensor", async (req: Request, res: Response) => {
+floodExpressApp.post("/flood-sensors", async (req: Request, res: Response) => {
   try {    
     const data  = req.body;
+    console.log(data);
     const result = await addFloodSensorUseCase(data);
     res.json(result);
   } catch (error) {

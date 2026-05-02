@@ -30,7 +30,7 @@ export async function getFloodSensorPointRealtimeByClientRadiusUseCase (dto: Get
   const { radiusInMeters } = dto;
 
   //@ts-ignore
-  const rawSensors: FloodSensorWithDistance[] = await db("flood_sensor")
+  const rawSensors: FloodSensorWithDistance[] = await db("flood_sensors")
     .select(
       "id",
       "name",

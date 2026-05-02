@@ -1,5 +1,4 @@
-import MapComponent from "../widgets/map/map-component";
-
+import MapComponent from "@/widgets/inventory-map/map-component";
 
 
 

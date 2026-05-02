@@ -32,7 +32,8 @@
     "view:dev": "yarn workspace @solar-intens/view dev",
     "view:build": "yarn workspace @solar-intens/view build:prod",
     "view:zip": "yarn workspace @solar-intens/view zip",
-    "view:deploy": "yarn workspace @solar-intens/view deploy:vps"
+    "view:deploy": "yarn workspace @solar-intens/view deploy:vps",
+    "view:add-component": ""
   },
   "devDependencies": {
     "@types/add": "^2"

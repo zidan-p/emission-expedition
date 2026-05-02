@@ -11,6 +11,7 @@ import historyApiFallback from "connect-history-api-fallback"
 import { get } from "node:http";
 import { AppConfig } from "app.config";
 import { floodExpressApp } from "module/flood/flood.routes";
+import { warehouseExpressApp } from "module/inventory/warehouse.routes";
 
 // import flash =  require('connect-flash');
 
@@ -69,6 +70,7 @@ async function main(){
   expressApp.use(express.static(resolve(__dirname, "../public")));
 
   expressApp.use("/api", floodExpressApp);
+  expressApp.use("/api", warehouseExpressApp);
   
   function checkBearer(req: Request){
   
