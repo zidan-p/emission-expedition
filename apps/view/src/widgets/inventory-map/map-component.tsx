@@ -16,6 +16,8 @@ import { ButtonGroup } from '@/components/ui/button-group';
 import RoutingControl from './routing-control';
 import { useGetAllWarehouses } from '@/feature/get-all-warehouses/use-get-all-warehouses';
 import { AddWarehouseForm } from '@/feature/add-warehouse/add-warehouse-form';
+import { AllWarehousesLists } from '@/feature/get-all-warehouses/all-warehouses-list';
+import { ChangeView } from './change-view';
 
 let DefaultIcon = L.icon({
   iconUrl: icon as string,
@@ -33,6 +35,7 @@ L.Marker.prototype.options.icon = DefaultIcon;
 
 const LeftBarSection = {
   ADD_WAREHOUSE: 1,
+  SHOW_ALL_WAREHOUSE: 2
 } as const;
 
 type LeftBarSection = typeof LeftBarSection[keyof typeof LeftBarSection ];
@@ -49,10 +52,16 @@ const MapComponent = () => {
   const [endPoint] = useState([-7.9525, 112.6144]);   // Titik B (UB)
 
   // Koordinat awal (Contoh: Alun-alun Malang)
-  const mapCenter = [-7.983908, 112.621391] as [number, number];
+  const [mapCenter, setMapCenter] =  useState<[number, number]>([-7.983908, 112.621391]);
 
   
-  const { data: warehouses, loading, error, fetchData } = useGetAllWarehouses();
+  const { data: warehouses, isPending, error } = useGetAllWarehouses();
+
+
+  if(isPending) return ("...loading");
+
+  if(error) return ("error....");
+  
 
 
   const warehouseData = warehouses.map(sensor => [
@@ -82,6 +91,10 @@ const MapComponent = () => {
         <TileLayer
           attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
           url={urlSurface}
+        />
+
+        <ChangeView
+          center={mapCenter}
         />
         
 
@@ -154,9 +167,13 @@ const MapComponent = () => {
               <Button 
                 variant="outline" 
                 size={"lg"} 
+                onClick={() => {
+                  setLeftBarSection(LeftBarSection.SHOW_ALL_WAREHOUSE)
+                  setIsLeftBarOpen(!isLeftbarOpen)
+                }}
               >
                 <LocateFixed  />
-                Pilih Poin
+                Daftar Gudang
               </Button>
             </ButtonGroup>
             <Button 
@@ -190,12 +207,19 @@ const MapComponent = () => {
         )}
       >
         {leftBarSection === LeftBarSection.ADD_WAREHOUSE && (
-          <AddWarehouseForm
-            selectedPoint={selectedPosition!} 
-            onSuccess={()=> {
-              fetchData();
-            }}  
-          />
+          <AddWarehouseForm selectedPoint={selectedPosition!} />
+        )}
+        {leftBarSection === LeftBarSection.SHOW_ALL_WAREHOUSE && (
+          <>
+            <h4 className='text-center mb-4 text-lg font-semibold'>
+              Daftar Semua Gudang
+            </h4>
+            <AllWarehousesLists 
+              onSeeWarehouse={(wr) => {
+                setMapCenter(wr.location)
+              }}
+            />
+          </>
         )}
       </div>
     </div>

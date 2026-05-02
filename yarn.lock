@@ -2214,6 +2214,7 @@ __metadata:
     "@fontsource-variable/geist": "npm:^5.2.8"
     "@tailwindcss/postcss": "npm:^4.2.4"
     "@tailwindcss/vite": "npm:^4.2.4"
+    "@tanstack/react-query": "npm:^5.100.8"
     "@types/leaflet": "npm:^1"
     "@types/leaflet-routing-machine": "npm:^3"
     "@types/leaflet.heat": "npm:^0"
@@ -2747,6 +2748,24 @@ __metadata:
   peerDependencies:
     vite: ^5.2.0 || ^6 || ^7 || ^8
   checksum: 10c0/dcd7f947e152d1cc05c560a7254d3fb8d4e0631a437778e30b929b2cdacdd9dc8672bba68867b5f0de0e1d09d07f3dcf91a30fd65ff91251f3063cd25d1675fb
+  languageName: node
+  linkType: hard
+
+"@tanstack/query-core@npm:5.100.8":
+  version: 5.100.8
+  resolution: "@tanstack/query-core@npm:5.100.8"
+  checksum: 10c0/fa6779e4601701171c5c9bd899e6787a082dc7494fbadbc6bfa1a4d791604bcde90bc728d19b48046bcba75a1bd3f727848634cafe1bd7a9f362b0e1df15305b
+  languageName: node
+  linkType: hard
+
+"@tanstack/react-query@npm:^5.100.8":
+  version: 5.100.8
+  resolution: "@tanstack/react-query@npm:5.100.8"
+  dependencies:
+    "@tanstack/query-core": "npm:5.100.8"
+  peerDependencies:
+    react: ^18 || ^19
+  checksum: 10c0/e8711c8b4a9f04081fd6dd9e5a5d7c5b2e235fea95ea200913a312ebd8b10fa14664ff31ae418428896b48529e9ec6a7ff8b43fc94c006213b3edc9ff24922fb
   languageName: node
   linkType: hard
 

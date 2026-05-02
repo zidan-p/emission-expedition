@@ -1,5 +1,7 @@
 import { FloodRecord } from "./flood-record";
 import { FloodSensor } from "./flood-sensor";
+import { Item } from "./item";
+import { Stock } from "./stock";
 import { Warehouse } from "./warehouse";
 
 
@@ -10,5 +12,7 @@ declare module 'knex/types/tables' {
     flood_sensors: FloodSensor;
     flood_records: FloodRecord;
     warehouses: Warehouse;
+    items: Item;
+    stocks: Stock;
   }
 }

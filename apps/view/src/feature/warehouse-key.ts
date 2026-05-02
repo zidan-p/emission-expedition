@@ -1,0 +1,1 @@
+export const WarehouseKey = "warehouse" as const;

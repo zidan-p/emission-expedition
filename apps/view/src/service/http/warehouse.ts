@@ -20,7 +20,6 @@ export async function getAllWarehouses() {
 export interface CreateWarehousePayload {
   name: string;
   location: [latitude: number, longitude: number];
-  radius: number; // in meters
 }
 export async function createWarehouse(payload: CreateWarehousePayload){
   const result = await requestor.post<Warehouse>("/warehouses", payload);

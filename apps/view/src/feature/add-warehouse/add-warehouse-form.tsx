@@ -8,8 +8,8 @@ import {
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label";
 import { Table, TableBody, TableCaption, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
-import { createWarehouse } from "@/service/http/warehouse";
 import { useState } from "react";
+import { useAddWarehouse } from "./use-add-warehoise";
 
 
 
@@ -21,7 +21,8 @@ export interface AddWarehouseFormProps {
 export function AddWarehouseForm(props: AddWarehouseFormProps){
 
 
-  const [radius, setRadius] = useState(0);
+  const {createWarehouseFn} = useAddWarehouse({});
+
   const [name, setName] = useState("");
 
 
@@ -30,10 +31,9 @@ export function AddWarehouseForm(props: AddWarehouseFormProps){
     e.stopPropagation();
     
     try {
-      await createWarehouse({
+      await createWarehouseFn({
         location: props.selectedPoint!,
         name,
-        radius
       })
       props?.onSuccess?.();
     } catch (error) {

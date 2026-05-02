@@ -14,7 +14,6 @@ export const warehouseExpressApp: Express = express();
 warehouseExpressApp.get("/warehouses", async (req: Request, res: Response) => {
   try {
     const result = await getAllWarehousesUseCase();
-    console.log(result);
     res.json(result);
   } catch (error) {
     console.error("Error fetching flood sensors:", error);
