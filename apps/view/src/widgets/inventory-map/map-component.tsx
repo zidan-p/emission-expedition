@@ -18,6 +18,8 @@ import { useGetAllWarehouses } from '@/feature/get-all-warehouses/use-get-all-wa
 import { AddWarehouseForm } from '@/feature/add-warehouse/add-warehouse-form';
 import { AllWarehousesLists } from '@/feature/get-all-warehouses/all-warehouses-list';
 import { ChangeView } from './change-view';
+import { useRoutingControl } from './use-routing-control';
+import { AllWarehousesListsWithItems } from '@/feature/get-all-warehouses-with-item/all-warehouses-with-item-list';
 
 let DefaultIcon = L.icon({
   iconUrl: icon as string,
@@ -46,7 +48,7 @@ const MapComponent = () => {
 
   const [surfaceTypeIsBlack, setSurfaceTypeIsBlack] = useState<boolean>(false);
   const [isLeftbarOpen, setIsLeftBarOpen] = useState(false);
-  const [leftBarSection, setLeftBarSection] = useState<LeftBarSection>()
+  const [leftBarSection, setLeftBarSection] = useState<LeftBarSection>();
 
   const [startPoint] = useState([-7.9826, 112.6308]); // Titik A (Alun-Alun)
   const [endPoint] = useState([-7.9525, 112.6144]);   // Titik B (UB)
@@ -110,7 +112,7 @@ const MapComponent = () => {
                 <div className="">
                   <h4 className="leading-none font-medium text-lg">Posisi</h4>
                   <p className="text-sm pb-3" style={{margin: 0}}>
-                    Set the dimensions for the layer.
+                    Set the dimension for the layer.
                   </p>
                 </div>
                 <div className="grid gap-2">
@@ -195,6 +197,7 @@ const MapComponent = () => {
         position: 'absolute',
         // bottom: '20px',
         bottom: 10,
+        top: 10,
         // top: 80,
         right: "10px",
         // left: '50%',
@@ -202,7 +205,7 @@ const MapComponent = () => {
         zIndex: 1000,
       }}
         className={cn(
-          'bg-background p-2 rounded-xl min-w-md transition', 
+          'bg-background p-2 rounded-xl min-w-md transition overflow-y-auto', 
           !isLeftbarOpen && "translate-x-full"
         )}
       >
@@ -214,7 +217,7 @@ const MapComponent = () => {
             <h4 className='text-center mb-4 text-lg font-semibold'>
               Daftar Semua Gudang
             </h4>
-            <AllWarehousesLists 
+            <AllWarehousesListsWithItems
               onSeeWarehouse={(wr) => {
                 setMapCenter(wr.location)
               }}

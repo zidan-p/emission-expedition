@@ -19,8 +19,8 @@ export async function getAllWarehousesUseCase(): Promise<Warehouse[]> {
       'id',
       'name',
       'lastUpdated',
-      'created_at',
-      'updated_at',
+      'createdAt',
+      'updatedAt',
       
       // EKSTRAKSI KOORDINAT: Jangan select('location') langsung
       // ST_X mengambil garis bujur (Longitude), ST_Y mengambil garis lintang (Latitude)

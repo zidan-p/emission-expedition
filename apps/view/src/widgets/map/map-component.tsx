@@ -104,7 +104,7 @@ const MapComponent = () => {
                 <div className="">
                   <h4 className="leading-none font-medium text-lg">Posisi</h4>
                   <p className="text-sm pb-3" style={{margin: 0}}>
-                    Set the dimensions for the layer.
+                    Set the dimension for the layer.
                   </p>
                 </div>
                 <div className="grid gap-2">

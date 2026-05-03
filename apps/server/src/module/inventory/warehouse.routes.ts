@@ -5,6 +5,7 @@ import { getWarehousePointsRealtimeByClientRadiusUseCase } from "./get-warehouse
 import { removeWarehouseUseCase } from "./remove-warehouse.use-case";
 import { updateWarehouseUseCase } from "./update-warehouse.use-case";
 import { addWarehouseUseCase } from "./add-warehouse.use-case";
+import { getAllWarehousesWithItemUseCase } from "./get-all-warehouses-with-items.use-case";
 
 export const warehouseExpressApp: Express = express();
 
@@ -14,6 +15,16 @@ export const warehouseExpressApp: Express = express();
 warehouseExpressApp.get("/warehouses", async (req: Request, res: Response) => {
   try {
     const result = await getAllWarehousesUseCase();
+    res.json(result);
+  } catch (error) {
+    console.error("Error fetching flood sensors:", error);
+    res.status(500).json({ error: "Internal Server Error" });
+  }
+});
+
+warehouseExpressApp.get("/warehouses/items", async (req: Request, res: Response) => {
+  try {
+    const result = await getAllWarehousesWithItemUseCase();
     res.json(result);
   } catch (error) {
     console.error("Error fetching flood sensors:", error);

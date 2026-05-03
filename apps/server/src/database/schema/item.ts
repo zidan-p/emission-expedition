@@ -5,7 +5,7 @@ import { BaseEntity } from "~/shared/base-entitiy";
 
 
 export interface Item extends BaseEntity {
-  tracking_number: string;
+  trackingNumber: string;
   weight: number; // in gram
-  dimensions: number; // in meter
+  dimension: number; // in meter
 }

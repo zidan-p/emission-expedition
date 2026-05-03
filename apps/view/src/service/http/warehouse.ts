@@ -1,5 +1,6 @@
 import { Warehouse } from "@/entities/warehouse";
 import { requestor } from "./requestor";
+import { WarehouseWithItems } from "@/feature/warehouse-with-items";
 
 
 
@@ -12,6 +13,11 @@ import { requestor } from "./requestor";
 
 export async function getAllWarehouses() {
   const result = await requestor.get<Warehouse[]>("/warehouses");
+  return result.data;
+}
+
+export async function getAllWarehousesWithItem() {
+  const result = await requestor.get<WarehouseWithItems[]>("/warehouses/items");
   return result.data;
 }
 
