@@ -65,7 +65,8 @@ export async function getAllWarehousesWithItemUseCase(): Promise<WarehouseWithIt
         weight: row.i_weight as number,
         dimension: row.i_dimensions as number,
         createdAt: new Date(row.i_createdAt),
-        updatedAt: new Date(row.i_updatedAt)
+        updatedAt: new Date(row.i_updatedAt),
+        // finalWarehouseId: row.
       });
     }
   }

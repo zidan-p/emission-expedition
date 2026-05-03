@@ -26,7 +26,7 @@ export function MainSidebar() {
     <Sidebar collapsible="icon">
       <SidebarHeader className="flex flex-row justify-between items-center overflow-hidden">
       <h1 className="truncate whitespace-nowrap font-semibold group-data-[collapsible=icon]:hidden">
-        Flood Mapper
+        Fod Mapper
       </h1>
       <SidebarTrigger className="shrink-0" />
       </SidebarHeader>

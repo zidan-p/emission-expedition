@@ -1,6 +1,7 @@
 export const StockStatus = {
-  INBOUND: "inbound", 
   STORED: "stored", 
+  IN_TRANSIT: "in-transit",
+  INBOUND: "inbound", 
   OUTBOND: "outbond"
 } as const;
 
