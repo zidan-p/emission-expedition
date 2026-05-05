@@ -37,9 +37,11 @@ export const AppConfig = {
 
 
   // postgres
-    POSTGRES_HOST: process.env.POSTGRES_HOST || "localhost",
-    POSTGRES_PORT: process.env.POSTGRES_PORT ? Number(process.env.POSTGRES_PORT) : 5455,
-    POSTGRES_USER: process.env.POSTGRES_USER || "postgres",
-    POSTGRES_PASSWORD: process.env.POSTGRES_PASSWORD || "postgres",
-    POSTGRES_DATABASE: process.env.POSTGRES_DATABASE || "flood_db",
+  POSTGRES_HOST: process.env.POSTGRES_HOST || "localhost",
+  POSTGRES_PORT: process.env.POSTGRES_PORT ? Number(process.env.POSTGRES_PORT) : 5455,
+  POSTGRES_USER: process.env.POSTGRES_USER || "postgres",
+  POSTGRES_PASSWORD: process.env.POSTGRES_PASSWORD || "postgres",
+  POSTGRES_DATABASE: process.env.POSTGRES_DATABASE || "flood_db",
+
+  MAX_KG_OF_LOAD: 1000,
 } as const;
