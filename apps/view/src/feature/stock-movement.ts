@@ -1,0 +1,1 @@
+export const StockMovement = 'stock-movement' as const;

@@ -12,6 +12,7 @@ import { get } from "node:http";
 import { AppConfig } from "app.config";
 import { floodExpressApp } from "module/flood/flood.routes";
 import { warehouseExpressApp } from "module/inventory/warehouse.routes";
+import { itemExpressApp } from "module/item/item.routes";
 
 // import flash =  require('connect-flash');
 
@@ -71,6 +72,7 @@ async function main(){
 
   expressApp.use("/api", floodExpressApp);
   expressApp.use("/api", warehouseExpressApp);
+  expressApp.use("/api", itemExpressApp);
   
   function checkBearer(req: Request){
   

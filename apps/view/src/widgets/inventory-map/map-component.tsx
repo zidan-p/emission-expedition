@@ -20,6 +20,7 @@ import { AllWarehousesLists } from '@/feature/get-all-warehouses/all-warehouses-
 import { ChangeView } from './change-view';
 import { useRoutingControl } from './use-routing-control';
 import { AllWarehousesListsWithItems } from '@/feature/get-all-warehouses-with-item/all-warehouses-with-item-list';
+import { RequestExpeditionRevealer } from '@/feature/request-expedition-item';
 
 let DefaultIcon = L.icon({
   iconUrl: icon as string,
@@ -156,6 +157,7 @@ const MapComponent = () => {
 
           </CardHeader>
           <CardContent className="flex gap-3">
+            <RequestExpeditionRevealer />
             <ButtonGroup>
               <Button 
                 size={"lg"}

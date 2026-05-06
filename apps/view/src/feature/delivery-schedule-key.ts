@@ -1,0 +1,1 @@
+export const DeliveryScheduleKey = "delivery-schedule" as const;

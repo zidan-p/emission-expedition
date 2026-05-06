@@ -29,6 +29,7 @@
     "server:migrate:make": "yarn workspace @solar-intens/server migrate:make",
     "server:migrate:latest": "yarn workspace @solar-intens/server migrate:latest",
     "server:migrate:down": "yarn workspace @solar-intens/server migrate:down",
+    "server:migrate:rollback": "yarn workspace @solar-intens/server migrate:rollback",
     "view:dev": "yarn workspace @solar-intens/view dev",
     "view:build": "yarn workspace @solar-intens/view build:prod",
     "view:zip": "yarn workspace @solar-intens/view zip",

@@ -10,7 +10,7 @@ export async function up(knex: Knex): Promise<void> {
   await knex.schema
     .createTable(tableName, function (table) {
       table.increments("id")
-      table.integer("warehousesId")
+      table.integer("warehouseId")
         .unsigned()
         .nullable()
         .references("id")

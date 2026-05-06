@@ -1,0 +1,1 @@
+export const DeliveryItemKey = "delivery-item" as const;

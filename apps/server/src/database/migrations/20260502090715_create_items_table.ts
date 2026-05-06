@@ -12,6 +12,14 @@ export async function up(knex: Knex): Promise<void> {
       table.string("trackingNumber").notNullable();
       table.integer("weight").notNullable();
       table.integer("dimension").notNullable();
+
+      table.integer("finalWarehouseId")
+        .unsigned()
+        .nullable()
+        .references("id")
+        .inTable('warehouses')
+        .onDelete('SET NULL')
+        .onUpdate('CASCADE');
       
       defaultHistoryFields(knex, table);
     })
